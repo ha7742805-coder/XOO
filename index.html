@@ -1,0 +1,33 @@
+
+function speak(text) {
+  const voice = new SpeechSynthesisUtterance(text);
+  voice.lang = "ar-EG";
+  voice.rate = 1;
+  voice.pitch = 1.2;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(voice);
+}
+
+// استخدم هذه الرسائل داخل دالة finish:
+
+function finish() {
+ if (winner(board,"X")) {
+   message.textContent = "🎉 مبروك كسبت يا بطل!";
+   speak("مبروك كسبت يا بطل!");
+   gameOver = true;
+   return true;
+ }
+ if (winner(board,"O")) {
+   message.textContent = "😂 ههههه خسرت!";
+   speak("هههههه خسرت! حاول تاني!");
+   gameOver = true;
+   return true;
+ }
+ if (board.every(x => x)) {
+   message.textContent = "🤝 تعادل!";
+   speak("تعادل! العب مرة تانية!");
+   gameOver = true;
+   return true;
+ }
+ return false;
+}
